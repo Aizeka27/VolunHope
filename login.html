@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VolunUp — Вход</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">VolunUp</div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Войти</h2>
+
+      <!-- onsubmit вызывает loginUser(event) -->
+      <form id="loginForm" onsubmit="loginUser(event)">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" placeholder="example@mail.com" required />
+
+        <label for="loginPassword">Пароль</label>
+        <div style="position:relative;">
+          <input id="loginPassword" type="password" placeholder="Введите пароль" required />
+          <button type="button" id="loginToggleBtn" onclick="toggleShowPassword('loginPassword', this)" style="position:absolute; right:8px; top:8px; background:none; border:none; cursor:pointer;">Показать</button>
+        </div>
+
+        <div style="margin-top:14px;">
+          <button type="submit" class="btn">Войти</button>
+        </div>
+      </form>
+
+      <p style="margin-top:12px;">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">© 2025 VolunUp</footer>
+</body>
+</html>

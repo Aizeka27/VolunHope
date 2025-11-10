@@ -1,0 +1,284 @@
+/* ========== ОБЩИЕ НАСТРОЙКИ ========== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+  transition: all 0.3s ease;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* ===== ТЕМЫ ===== */
+.light-theme {
+  --bg: #f8f9fa;
+  --text: #222;
+  --accent: #007bff;
+  --card: #fff;
+  --border: #ddd;
+  --btn-text: #fff;
+}
+
+.dark-theme {
+  --bg: #181a1b;
+  --text: #eaeaea;
+  --accent: #4dabf7;
+  --card: #242526;
+  --border: #333;
+  --btn-text: #fff;
+}
+
+/* ===== ШАПКА ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background-color: var(--card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.theme-toggle button {
+  padding: 8px 15px;
+  background: var(--accent);
+  color: var(--btn-text);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ===== ГЛАВНЫЙ ЭКРАН ===== */
+.intro {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, var(--accent), #6f42c1);
+  color: white;
+  text-align: center;
+}
+
+.intro-content {
+  max-width: 700px;
+  background: rgba(255,255,255,0.1);
+  padding: 40px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  animation: fadeIn 1s ease forwards;
+}
+
+.intro h1 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.intro p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.btn, .btn-outline, .btn-secondary {
+  text-decoration: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn {
+  background-color: var(--card);
+  color: var(--accent);
+}
+
+.btn:hover {
+  background-color: var(--accent);
+  color: var(--btn-text);
+}
+
+.btn-outline {
+  border: 2px solid white;
+  color: white;
+}
+
+.btn-outline:hover {
+  background-color: white;
+  color: var(--accent);
+}
+
+.btn-secondary {
+  background-color: rgba(255,255,255,0.2);
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255,255,255,0.4);
+}
+
+/* ===== ФУТЕР ===== */
+.footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9rem;
+  color: var(--text);
+  background-color: var(--card);
+  border-top: 1px solid var(--border);
+}
+
+/* ===== КАРТОЧКИ ===== */
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* ===== КНОПКИ ===== */
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+.primary-btn {
+  background-color: var(--accent);
+  color: var(--btn-text);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.primary-btn:hover {
+  background-color: #0056b3;
+}
+
+/* ===== ФОРМЫ ===== */
+form {
+  background-color: var(--card);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  max-width: 400px;
+  margin: 40px auto;
+}
+
+form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* ====== АНАЛОГИЯ КАЛЕНДАРЯ, ПРОЕКТОВ, ДАШБОРДА ===== */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 40px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tabs {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.tab {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tab.active {
+  background-color: var(--accent);
+  color: var(--btn-text);
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.calendar-day {
+  border: 1px solid var(--border);
+  text-align: center;
+  padding: 15px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.calendar-day:hover {
+  background-color: var(--accent);
+  color: white;
+}
+
+/* ====== АНИМАЦИИ ===== */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+/* === VolonHope small fixes: remove ghost button borders, modal, chat, pill tweaks === */
+.ghost { border: none !important; box-shadow:none !important; background: transparent !important; padding:8px 10px; }
+.header .ghost { border: none; padding:8px 10px; }
+.vacancy .btn, .vacancy .ghost { border-radius:8px; }
+
+/* Modal */
+.vh-modal {
+  position: fixed; inset: 0; display:flex; align-items:center; justify-content:center;
+  background: rgba(8,10,20,0.45); z-index:120;
+}
+.vh-modal .card { max-width:720px; width:95%; padding:20px; }
+
+/* Chat */
+.vh-chat { border:1px solid var(--border); border-radius:10px; padding:8px; max-height:320px; overflow:auto; background:var(--card); }
+.vh-chat .msg { margin:6px 0; padding:8px 10px; border-radius:8px; max-width:80%; }
+.vh-chat .msg.sent { margin-left:auto; background:#e6f2ff; }
+.vh-chat .msg.recv { background:#f1f5f9; }
+
+/* Calendar mark */
+.vh-calendar-day.marked { background: linear-gradient(180deg,#f0fbff,#e6f8ff); border-color:var(--accent); cursor:pointer; }

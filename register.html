@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VolunUp — Регистрация</title>
+  <!-- НЕ МЕНЯЙ style.css -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- подключаем script.js с defer (выполнится после загрузки DOM) -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">VolunUp</div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Создать аккаунт</h2>
+
+      <!-- ВАЖНО: onsubmit вызывает registerUser(event) -->
+      <form id="registerForm" onsubmit="registerUser(event)">
+        <label for="name">Имя</label>
+        <input id="name" type="text" placeholder="Ваше имя" required />
+
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="example@mail.com" required />
+
+        <label for="password">Пароль</label>
+        <div style="position:relative;">
+          <input id="password" type="password" placeholder="Придумайте пароль" required />
+          <button type="button" onclick="toggleShowPassword('password', this)" style="position:absolute; right:8px; top:8px; background:none; border:none; cursor:pointer;">Показать</button>
+        </div>
+
+        <label for="role">Роль</label>
+        <select id="role" required>
+          <option value="volunteer">Волонтёр</option>
+          <option value="organizer">Организатор</option>
+        </select>
+
+        <div style="margin-top:14px;">
+          <button type="submit" class="btn">Зарегистрироваться</button>
+        </div>
+      </form>
+
+      <p style="margin-top:12px;">Уже есть аккаунт? <a href="login.html">Войти</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">© 2025 VolunUp</footer>
+</body>
+</html>

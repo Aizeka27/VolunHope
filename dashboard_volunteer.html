@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VolunHope — Кабинет волонтёра</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body onload="initVolunteerDashboard()">
+
+  <header class="header">
+    <div class="logo">VolunHope</div>
+    <div style="margin-left:auto;" class="flex">
+      <button class="ghost" id="logoutBtn" onclick="logoutUser()">Выйти</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <h2 id="userName">Привет!</h2>
+        <div class="tabs" style="margin-left:auto">
+          <div id="tabProjects" class="tab active" onclick="showTab('projects')">Проекты</div>
+          <div id="tabProfile" class="tab" onclick="showTab('profile')">Мой профиль</div>
+        </div>
+      </div>
+
+      <div id="tabContent">
+        <!-- === Проекты (по умолчанию) === -->
+        <div id="projects" class="tab-panel">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+            <input id="searchProject" placeholder="Поиск: ключевые слова или город" style="flex:1;padding:8px;border-radius:8px;border:1px solid #e6eef8">
+            <select id="filterSkill" style="width:180px;padding:8px;border-radius:8px;border:1px solid #e6eef8"></select>
+          </div>
+          <div id="projectsList" class="list"></div>
+        </div>
+
+        <!-- === Профиль === -->
+        <div id="profile" class="tab-panel" style="display:none">
+          <div style="display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start;">
+            <div style="text-align:center">
+              <div id="avatarPreview" style="width:100px;height:100px;border-radius:12px;overflow:hidden;margin:0 auto;background:#f1f7ff;display:flex;align-items:center;justify-content:center;color:#94a3b8">Фото</div>
+              <input type="file" id="profilePhoto" accept="image/*" style="margin-top:10px">
+            </div>
+
+            <div>
+              <label>Имя</label>
+              <input id="firstName" placeholder="Имя" style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6eef8" />
+
+              <label style="margin-top:8px">Фамилия</label>
+              <input id="lastName" placeholder="Фамилия" style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6eef8" />
+
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <div style="flex:1">
+                  <label>Город</label>
+                  <input id="city" placeholder="Город" style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6eef8" />
+                </div>
+                <div style="width:120px">
+                  <label>Возраст</label>
+                  <input id="age" type="number" placeholder="Возраст" style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6eef8" />
+                </div>
+              </div>
+
+              <label style="margin-top:8px">Навыки (через запятую)</label>
+              <input id="skills" placeholder="например: организация, английский" style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6eef8" />
+
+              <label style="margin-top:8px">Контакт (тел/почта)</label>
+              <input id="contact" placeholder="+7... или email" style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6eef8" />
+
+              <label style="margin-top:8px">Коротко о себе</label>
+              <textarea id="bio" rows="3" placeholder="Почему вы хотите помочь?" style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6eef8"></textarea>
+
+              <div style="margin-top:12px;display:flex;gap:8px">
+                <button class="btn" onclick="saveProfile()">Сохранить</button>
+                <button class="ghost" onclick="loadProfile()">Сбросить</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2025 VolunHope</footer>
+
+  <script>
+    function showTab(name){
+      document.getElementById('projects').style.display = name === 'projects' ? 'block' : 'none';
+      document.getElementById('profile').style.display = name === 'profile' ? 'block' : 'none';
+      document.getElementById('tabProjects').classList.toggle('active', name==='projects');
+      document.getElementById('tabProfile').classList.toggle('active', name==='profile');
+    }
+
+    function initVolunteerDashboard(){
+      const u = checkAuth(true);
+      if(!u) return;
+      displayUserName('userName');
+      loadProfile();
+      renderProjects();
+      buildSkillFilter();
+
+      const search = document.getElementById('searchProject');
+      if(search) search.addEventListener('input', () => renderProjects(search.value, document.getElementById('filterSkill').value));
+
+      const photoInput = document.getElementById('profilePhoto');
+      if(photoInput) photoInput.addEventListener('change', (ev)=>{
+        const f = ev.target.files[0];
+        if(!f) return;
+        const reader = new FileReader();
+        reader.onload = ()=> {
+          document.getElementById('avatarPreview').style.backgroundImage = `url(${reader.result})`;
+          document.getElementById('avatarPreview').style.backgroundSize = 'cover';
+          document.getElementById('avatarPreview').textContent = '';
+          photoInput.dataset.dataurl = reader.result;
+        };
+        reader.readAsDataURL(f);
+      });
+
+      const filter = document.getElementById('filterSkill');
+      if(filter) filter.addEventListener('change', ()=> renderProjects(document.getElementById('searchProject').value, filter.value));
+    }
+
+    function buildSkillFilter(){
+      const sel = document.getElementById('filterSkill');
+      if(!sel) return;
+      sel.innerHTML = '<option value="">Фильтр по навыку</option>';
+      const projects = JSON.parse(localStorage.getItem('projects')||'[]');
+      const set = new Set();
+      projects.forEach(p => { (p.skills||[]).forEach(s=>set.add(s.trim())); });
+      Array.from(set).filter(Boolean).sort().forEach(s=>{
+        const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o);
+      });
+    }
+  </script>
+</body>
+</html>

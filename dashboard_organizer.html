@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VolunHope — Кабинет Организатора</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body onload="checkAuth(true); initOrganizerDashboard();">
+  <header class="header">
+    <div class="logo">VolunHope</div>
+
+  <nav style="margin-left:auto; display:flex; gap:10px; align-items:center;">
+    <!-- удалили ссылку Главная -->
+    <button id="themeToggleBtn" class="ghost" type="button" onclick="toggleTheme()">Тема</button>
+    <button onclick="logoutUser()" class="ghost">Выйти</button>
+  </nav>
+</header>
+
+    </nav>
+  </header>
+
+  <main class="container" style="max-width:900px;">
+    <section class="card">
+      <h2 id="userName">Привет!</h2>
+      <p class="small-muted">Создавайте волонтёрские проекты и просматривайте отклики.</p>
+    </section>
+
+    <!-- Форма создания вакансии -->
+    <section class="card">
+      <h3>Создать новую вакансию</h3>
+
+      <div class="form-grid">
+        <input id="projTitle" placeholder="Название проекта">
+        <textarea id="projDesc" placeholder="Описание"></textarea>
+        <input id="projDate" type="date">
+        <input id="projTime" placeholder="Время (например 10:00–16:00)">
+        <input id="projPlace" placeholder="Адрес / место проведения">
+        <input id="projReward" placeholder="Что даётся (Сертификат, питание...)">
+        <input id="projSkills" placeholder="Навыки (через запятую)">
+        <input id="projSeats" type="number" placeholder="Количество мест">
+        <input id="projContacts" placeholder="Контакты (телефон или email)">
+      </div>
+
+      <button class="btn" onclick="createProject()">Создать вакансию</button>
+    </section>
+
+    <section class="card">
+      <h3>Ваши вакансии</h3>
+      <div id="vacancyList"></div>
+    </section>
+
+    <section class="card">
+      <h3>Отклики</h3>
+      <div id="responsesList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2025 VolunHope</footer>
+</body>
+</html>

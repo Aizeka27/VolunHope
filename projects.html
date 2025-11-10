@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VolunUp | Проекты</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+
+  <header class="header">
+    <div class="logo">VolunUp</div>
+    <div class="theme-toggle">
+      <button id="toggleTheme">Сменить тему</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <h2 style="text-align:center;">Доступные проекты</h2>
+
+    <div style="text-align:center; margin-bottom: 20px;">
+      <input type="text" id="searchProject" placeholder="Искать проекты по ключевым словам..." style="width:60%; padding:10px; border-radius:8px; border:1px solid var(--border);">
+    </div>
+
+    <div id="projectsList" class="dashboard">
+
+      <!-- Пример проекта -->
+      <div class="card project-card" data-keywords="английский обучение">
+        <h3>Помощь в обучении английскому</h3>
+        <p>Организатор: Language School</p>
+        <p>Дата: 15 ноября 2025</p>
+        <p>Награда: Сертификат</p>
+        <button class="primary-btn apply-btn">Откликнуться</button>
+      </div>
+
+      <div class="card project-card" data-keywords="экология уборка парк">
+        <h3>Уборка парка</h3>
+        <p>Организатор: Eco Volunteers</p>
+        <p>Дата: 20 ноября 2025</p>
+        <p>Награда: Опыт</p>
+        <button class="primary-btn apply-btn">Откликнуться</button>
+      </div>
+
+      <!-- Можно добавлять новые проекты по тому же шаблону -->
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    &copy; 2025 VolunUp
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Фильтр поиска
+    const searchInput = document.getElementById('searchProject');
+    searchInput.addEventListener('input', () => {
+      const term = searchInput.value.toLowerCase();
+      document.querySelectorAll('.project-card').forEach(card => {
+        const keywords = card.dataset.keywords.toLowerCase();
+        card.style.display = keywords.includes(term) ? 'block' : 'none';
+      });
+    });
+
+    // Отклик на проект
+    document.querySelectorAll('.apply-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const confirmApply = confirm('Вы действительно хотите откликнуться на этот проект?');
+        if(confirmApply) {
+          alert('Вы успешно откликнулись на проект!');
+          // Здесь можно добавить сохранение в localStorage
+        }
+      });
+    });
+
+    // Тема
+    const toggleThemeBtn = document.getElementById('toggleTheme');
+    toggleThemeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-theme');
+      document.body.classList.toggle('light-theme');
+    });
+  </script>
+<script src="script.js"></script>
+</body>
+</html>
